@@ -1,77 +1,56 @@
-# Terminal Slides — Phase 1 Presentation Kit
-## Kubernetes Andar Se — Chapter 0 / Bootstrap
+# Kubernetes Andar Se — Phase 1: The Very Hard Way
 
-## Stack (kya use ho raha hai, aur kyun)
+Kubernetes ka complete course, Urdu mein, bilkul shuru se andar tak. Ye course un ke liye hai jo Kubernetes chala to lete hain — Pods deploy karte hain, `kubectl` use karte hain — lekin ye nahi jaante ke andar kya hota hai. `kubectl apply` dabate hi API server, etcd, scheduler, kubelet, containerd aur network ke andar asal mein kya chalta hai?
 
-| Tool | Kaam | Kyun yehi |
-|---|---|---|
-| **slides** (maaslalani/slides) | Markdown se terminal presentation, `Ctrl+E` se code block execute, output slide par dikhta hai | Video wala stack. Execution **explicit** hai — tum dabao ge tabhi command chalegi. Yehi chahiye, kyunki lab commands ke side effects hain (cert dobara banao ge to purana toot jaye ga). Install verify ho gaya: `go install github.com/maaslalani/slides@latest` |
-| **just** (casey/just) | Command runner — har lesson ka `justfile`, har step ek recipe | Har command pehle se likhi, naam se chalti hai: `just check`, `just reset`. Koi typing nahi, koi copy-paste nahi. Install verify ho gaya: v1.59.0 prebuilt binary |
-| **tmux** | Live demo ke liye alag session | Slides ek session mein, demo doosre mein. `tmux switchc -t demo` se switch karo. Recording ke doran slides band nahi karni parti |
-| **graph-easy** | `.dot` diagram → ASCII box art | Slides mein diagram ASCII mein dikhta hai, image ki zaroorat nahi. `just digraph <name>` |
-| **PlantUML** | `.puml` diagram → ASCII (`-utxt`) | Sequence/flow diagrams design karo, ASCII export karo, slide mein dikhao. `just plantuml <name>` |
-| **figlet** | Title slide ke bade letters | `just intro_toilet "Title"` |
+Is course mein har cheez haath se banayi gayi hai, live, real VMs par, real output ke saath. Kuch staged nahi, kuch fake nahi. Har chapter mein security bhi saath chalti hai: pehle flaw dikhate hain, phir usay fix karte hain.
 
-## slides vs presenterm — imandari se farq
+Course videos Open Source Foundation Pakistan (OSFP) ke saath publish ho rahe hain. Video ka code (HyperFrames) alag repo mein hai: [kubernetes-andar-se-videos](https://github.com/ShahzaibRao/kubernetes-andar-se-videos).
 
-Piotr ka **purana** stack (video wala) `slides` hai. Us ka **naya** stack `presenterm` hai — is mein code block khud chal jata hai jab slide aati hai (`+exec` / `+exec_replace`), aur images bhi dikhti hain.
+## Chapters
 
-Rao ke course ke liye **slides behtar hai**, is liye:
-- `slides` mein tum `Ctrl+E` dabao ge **tabhi** command chalegi. `presenterm` mein slide aate hi command chal jati hai — aur wapas jaane par dobara chal sakti hai. Lab mein `openssl genrsa` dobara chala to purane certs toot jayen ge. Explicit control yahan safety hai, kami nahi.
-- `slides` install verify ho gaya hai (is VM par `go install` se chala, `--help` dekha).
-- `presenterm` upgrade path hai — jab decks pakke ho jayen, tab `+exec` wali copy banana aasan hai. Pehle `slides` se recording shuru karo.
+| Chapter | Kya hai |
+|---|---|
+| [Chapter 1 — Welcome + Tips & Tricks](chapter-01-module-1.md) | Kubernetes architecture, `kubectl` ke peeche kya hota hai, Very Hard Way kyun, lab setup, sudoedit + systemd + journalctl. |
+| [Chapter 2 — Worker Node](chapter-02-module-2.md) | containerd, runc, nerdctl, CNI, kubelet, static Pods aur pause container ka raaz. |
+| [Chapter 3 — Control Plane](chapter-03-module-3.md) | etcd aur Raft, mTLS, kube-apiserver, kubectl, scheduler aur controller-manager — self-healing system. |
+| [Chapter 4 — Cluster Networking](chapter-04-module-4.md) | TLS bootstrapping, worker join, Flannel VXLAN, kube-proxy aur CoreDNS — poora request ka safar. |
+| [Chapter 5 — Capstone](chapter-05-capstone.md) | Poora cluster ek saath, break/fix demos — scheduler, kubelet, etcd aur apiserver band kar ke fix karna. |
 
-## Recording flow — ek lesson kaise record hoti hai
+Har chapter ke saath diagrams hain (`diagrams/`, SVG) aur chapter khatam karne ke baad lab saaf karne ke liye remove scripts (`remove-chapter-02.sh`, `remove-chapter-03.sh`, `remove-chapter-04.sh`).
 
-1. VM par jao (Proxmox lab VM — wahi jahan cluster bann raha hai).
-2. `just present lesson-03-containerd` — deck khulta hai.
-3. Har slide par: pehle **samjhao** (Roman Urdu), phir `Ctrl+E` dabao — command chalti hai, output slide par aata hai.
-4. Fail wali slide par pehle fail dikhao (command chalao, error aaye), phir agle slide par fix.
-5. Lambi demo ke liye: `tmux switchc -t demo` se live terminal par jao, wahan `just <recipe>` chalao, phir wapas slides par.
-6. Recording khatam: `just reset lesson-03-containerd` — lesson ki cheezein saaf karo taake dobara record kar sako.
+Blog par har chapter ka article bhi hai:
 
-## Keys (slides ke andar)
+- Chapter 1: https://raoshahzaib.site/blog/kubernetes-andar-se-chapter-1-welcome-tips-tricks/
+- Chapter 2: https://raoshahzaib.site/blog/kubernetes-andar-se-chapter-2-worker-node-containerd-kubelet/
+- Chapter 3: https://raoshahzaib.site/blog/kubernetes-andar-se-chapter-3-control-plane/
+- Chapter 4: https://raoshahzaib.site/blog/kubernetes-andar-se-chapter-4-cluster-flannel-kube-proxy-coredns/
+- Chapter 5: https://raoshahzaib.site/blog/kubernetes-andar-se-chapter-5-capstone-live-demo-break-fix/
 
-- Agli slide: `Space` / `Right` / `Enter` / `n` / `j`
-- Pichli slide: `Left` / `Up` / `p` / `h` / `k`
-- Code execute karo: `Ctrl+E` (output slide ke end par dikhe ga)
-- Kisi slide par jao: `<number>G` (masalan `5G` = slide 5)
-- Search: `/` phir term, `Enter` — `Ctrl+N` se agla result
-- Pehli slide: `g` `g` — Aakhri slide: `G`
-- Bahar niklo: `q` ya `Ctrl+C`
+## Locked versions (poori Phase 1 ke liye)
 
-## Folder layout
+| Component | Version |
+|---|---|
+| Kubernetes | v1.34.0 |
+| containerd | 2.2.1 |
+| runc | v1.4.0 |
+| nerdctl | 2.2.1 |
+| CNI plugins | v1.9.0 |
+| etcd | v3.6.4 |
+| Flannel | v0.27.2 |
+| CoreDNS | 1.12.2 |
+| crictl | v1.34.0 |
 
-```
-slides/
-  README.md                  <- ye file (design + flow)
-  install.sh                 <- sab tools install karta hai (VM par ek dafa)
-  justfile                   <- root recipes: check, start, present, plantuml, digraph, reset
-  theme.json                 <- slides ka theme (Piotr ke theme se adapted)
-  templates/
-    slides_template.md       <- nayi lesson ka deck is se banta hai
-  diagrams/                  <- shared diagrams (.dot / .puml source + rendered .txt)
-  lesson-01-welcome/
-    slides.md                <- Lesson 01 ka deck (poora)
-  lesson-03-containerd/
-    slides.md                <- Lesson 03 ka deck (poora, test karne ke liye)
-    justfile                 <- Lesson 03 ki recipes (install, check, reset)
-  phase1-scripts/            <- Phase 1 ke 3 scripts + roadmap (decks ka source)
-  DECK-INDEX.md              <- 13 lessons ka map: kaunsa deck, kahan se bharna hai
-```
+## Kaise use karen
 
-## Ek nayi lesson ka deck kaise banao
+1. Chapters tartib se parhen — har chapter agle ki buniyad hai.
+2. Commands apni lab VMs (Ubuntu 22.04) par khud chalao — har code block copy-paste ke liye hai.
+3. Koi step skip mat karo: jo error aaye, usay parho, phir fix karo. Yehi asal debugging hai.
+4. Chapter dobara karna ho to us ka remove script chalao (masalan workers par `bash remove-chapter-02.sh`), phir chapter phir se shuru karo.
 
-```bash
-just start lesson-04-kubelet
-```
+## Is repo mein aur kya hai
 
-Ye `templates/slides_template.md` se `lesson-04-kubelet/slides.md` banata hai, phir `DECK-INDEX.md` mein us lesson ki script ka section kholo aur slides bharo. Har lesson ka pattern ek hi hai: **Title → Kyun → Diagram → Fail → Command → Check → Summary**.
+`lesson-*`, `presenter/`, `phase1-scripts/` aur `DECK-INDEX.md` course ka purana terminal-slides kit hai (Chapter 0 / Bootstrap ke waqt ka) — ab use nahi hota, reference ke liye rakha hai.
 
-## Zaroori notes (recording se pehle)
+## Creator
 
-- `sudo -v` recording se pehle chala lo — sudo password cache ho jaye ga, beech mein password prompt recording kharab nahi kare ga.
-- Deck ki file executable honi chahiye (pre-processing ke liye): `chmod +x slides.md`.
-- `slides` file change dekh kar live reload karta hai — deck edit karo to presentation khud update ho jati hai.
-- Har code block **ek step** hai. Ek block mein 2 steps mat likho — `Ctrl+E` poora block chalata hai.
-- Commands mein `<...>` wali jagah (masalan `<worker-2-IP>`) pehle se apne lab ke asli value se bhar lo — recording ke doran placeholder mat chhoro.
+Rao Shahzaib — DevOps Engineer. Blog: https://raoshahzaib.site/blog
