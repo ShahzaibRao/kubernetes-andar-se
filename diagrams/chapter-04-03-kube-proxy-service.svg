@@ -1,0 +1,32 @@
+<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs><marker id="b3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0b3d5c"/></marker></defs>
+  <text x="340" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">kube-proxy — ClusterIP sirf ek rule hai (Lesson 11)</text>
+  <rect x="20" y="30" width="640" height="34" rx="8" fill="#f2f7fa" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="340" y="51" text-anchor="middle" font-size="11" fill="#0b3d5c">kube-proxy har worker par — Services + EndpointSlices watch karta hai, iptables rules likhta hai</text>
+  <rect x="20" y="80" width="140" height="64" rx="8" fill="#e8f1f6" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="90" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">Client Pod</text>
+  <text x="90" y="122" text-anchor="middle" font-size="10" fill="#444">curl ClusterIP par</text>
+  <rect x="180" y="80" width="150" height="64" rx="8" fill="#0b3d5c" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="255" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Service podinfo</text>
+  <text x="255" y="122" text-anchor="middle" font-size="10" fill="#cfe3ee">ClusterIP 10.96.x.x — virtual</text>
+  <rect x="350" y="80" width="150" height="64" rx="8" fill="#e8f1f6" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="425" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">KUBE-SERVICES</text>
+  <text x="425" y="122" text-anchor="middle" font-size="10" fill="#444">iptables DNAT · random pick</text>
+  <rect x="520" y="80" width="140" height="64" rx="8" fill="#2e7d32" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="590" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Pod endpoint</text>
+  <text x="590" y="122" text-anchor="middle" font-size="10" fill="#d6ecd6">10.244.x.x — asli Pod</text>
+  <line x1="160" y1="112" x2="176" y2="112" stroke="#0b3d5c" stroke-width="2" marker-end="url(#b3)"/>
+  <line x1="330" y1="112" x2="346" y2="112" stroke="#0b3d5c" stroke-width="2" marker-end="url(#b3)"/>
+  <line x1="500" y1="112" x2="516" y2="112" stroke="#0b3d5c" stroke-width="2" marker-end="url(#b3)"/>
+  <rect x="20" y="170" width="310" height="104" rx="8" fill="#e8f1f6" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="175" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">EndpointSlice — Pods ki list</text>
+  <text x="175" y="214" text-anchor="middle" font-size="11" fill="#444">3 Pods ki current IPs</text>
+  <text x="175" y="232" text-anchor="middle" font-size="11" fill="#444">Pod delete ho to update hota hai</text>
+  <text x="175" y="250" text-anchor="middle" font-size="11" fill="#444">traffic chalta rehta hai</text>
+  <rect x="350" y="170" width="310" height="104" rx="8" fill="#f2f7fa" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="505" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">ClusterIP kisi machine par nahi</text>
+  <text x="505" y="214" text-anchor="middle" font-size="11" fill="#444">Na interface, na Pod, na container</text>
+  <text x="505" y="232" text-anchor="middle" font-size="11" fill="#444">Sirf ek iptables rule — kube-proxy</text>
+  <text x="505" y="250" text-anchor="middle" font-size="11" fill="#444">woh rule likhta hai (NodePort bhi</text>
+  <text x="505" y="266" text-anchor="middle" font-size="11" fill="#444">wahi chain se Pod tak jata hai)</text>
+</svg>
