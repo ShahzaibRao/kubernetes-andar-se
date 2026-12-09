@@ -1,0 +1,35 @@
+<svg viewBox="0 0 680 258" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <title>kubelet ke do raaste — CRI se ya static Pod se</title>
+  <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0b3d5c"/></marker></defs>
+  <text x="20" y="14" font-size="12" font-weight="700" fill="#0b3d5c">Raasta 1 — API server se (normal Pod)</text>
+  <rect x="20" y="24" width="150" height="56" rx="8" fill="#0b3d5c" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="95" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">kubelet</text>
+  <text x="95" y="64" text-anchor="middle" font-size="10.5" fill="#cfe3ee">:10250 · node agent</text>
+  <line x1="171" y1="52" x2="188" y2="52" stroke="#0b3d5c" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="190" y="24" width="150" height="56" rx="8" fill="#e8f1f6" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="265" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">CRI (gRPC)</text>
+  <text x="265" y="64" text-anchor="middle" font-size="10.5" fill="#444">Runtime + Image Service</text>
+  <line x1="341" y1="52" x2="358" y2="52" stroke="#0b3d5c" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="360" y="24" width="150" height="56" rx="8" fill="#e8f1f6" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="435" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">containerd</text>
+  <text x="435" y="64" text-anchor="middle" font-size="10.5" font-family="Consolas, monospace" fill="#444">containerd.sock</text>
+  <line x1="511" y1="52" x2="528" y2="52" stroke="#0b3d5c" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="530" y="24" width="150" height="56" rx="8" fill="#e8f1f6" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="605" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">runc</text>
+  <text x="605" y="64" text-anchor="middle" font-size="10.5" fill="#444">OCI runtime</text>
+  <text x="20" y="112" font-size="12" font-weight="700" fill="#0b3d5c">Raasta 2 — static Pod (API server ke baghair)</text>
+  <rect x="20" y="122" width="180" height="64" rx="8" fill="#e8f1f6" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="110" y="144" text-anchor="middle" font-size="11" font-family="Consolas, monospace" fill="#0b3d5c">/etc/kubernetes/</text>
+  <text x="110" y="160" text-anchor="middle" font-size="11" font-family="Consolas, monospace" fill="#0b3d5c">manifests</text>
+  <text x="110" y="177" text-anchor="middle" font-size="10" fill="#444">staticPodPath</text>
+  <line x1="201" y1="154" x2="248" y2="154" stroke="#0b3d5c" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="250" y="122" width="180" height="64" rx="8" fill="#0b3d5c" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="340" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">kubelet</text>
+  <text x="340" y="167" text-anchor="middle" font-size="10.5" fill="#cfe3ee">dir monitor karta hai</text>
+  <line x1="431" y1="154" x2="478" y2="154" stroke="#0b3d5c" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="480" y="122" width="180" height="64" rx="8" fill="#d6ecd6" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="570" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#2e7d32">static Pod: podinfo</text>
+  <text x="570" y="167" text-anchor="middle" font-size="10.5" fill="#2e7d32">hostNetwork · :9898</text>
+  <rect x="20" y="206" width="640" height="36" rx="8" fill="#fdf6ec" stroke="#b45309" stroke-width="1.5"/>
+  <text x="340" y="228" text-anchor="middle" font-size="11" fill="#92400e">Static Pod Secret / ConfigMap / ServiceAccount reference NAHI kar sakta</text>
+</svg>
