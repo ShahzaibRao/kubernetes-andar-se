@@ -1,0 +1,34 @@
+<svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs><marker id="a5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0b3d5c"/></marker></defs>
+  <rect x="20" y="20" width="130" height="52" rx="8" fill="#0b3d5c" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="85" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1 · Observe</text>
+  <text x="85" y="59" text-anchor="middle" font-size="10" fill="#cfe3ee">actual state dekho</text>
+  <rect x="190" y="20" width="130" height="52" rx="8" fill="#0b3d5c" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="255" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2 · Compare</text>
+  <text x="255" y="59" text-anchor="middle" font-size="10" fill="#cfe3ee">desired vs actual</text>
+  <rect x="360" y="20" width="130" height="52" rx="8" fill="#2e7d32" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="425" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3 · Act</text>
+  <text x="425" y="59" text-anchor="middle" font-size="10" fill="#d6ecd6">farq khatam karo</text>
+  <line x1="150" y1="46" x2="186" y2="46" stroke="#0b3d5c" stroke-width="2" marker-end="url(#a5)"/>
+  <line x1="320" y1="46" x2="356" y2="46" stroke="#0b3d5c" stroke-width="2" marker-end="url(#a5)"/>
+  <path d="M 425 72 L 425 92 L 85 92 L 85 76" fill="none" stroke="#0b3d5c" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#a5)"/>
+  <text x="510" y="50" text-anchor="middle" font-size="11" fill="#555">loop — hamesha</text>
+  <text x="340" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">Cascading — har controller sirf apna kaam karta hai</text>
+  <rect x="20" y="135" width="140" height="48" rx="8" fill="#e8f1f6" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="90" y="153" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">Deployment</text>
+  <text x="90" y="170" text-anchor="middle" font-size="10" fill="#444">tum ne kaha: 2 chahiye</text>
+  <rect x="195" y="135" width="140" height="48" rx="8" fill="#e8f1f6" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="265" y="153" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">ReplicaSet</text>
+  <text x="265" y="170" text-anchor="middle" font-size="10" fill="#444">Pods banata hai</text>
+  <rect x="370" y="135" width="140" height="48" rx="8" fill="#e8f1f6" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="440" y="153" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">Pod</text>
+  <text x="440" y="170" text-anchor="middle" font-size="10" fill="#444">nodeName khaali</text>
+  <rect x="545" y="135" width="115" height="48" rx="8" fill="#e8f1f6" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="602" y="153" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">kubelet</text>
+  <text x="602" y="170" text-anchor="middle" font-size="10" fill="#444">container chalata hai</text>
+  <line x1="160" y1="159" x2="191" y2="159" stroke="#0b3d5c" stroke-width="2" marker-end="url(#a5)"/>
+  <line x1="335" y1="159" x2="366" y2="159" stroke="#0b3d5c" stroke-width="2" marker-end="url(#a5)"/>
+  <line x1="510" y1="159" x2="541" y2="159" stroke="#0b3d5c" stroke-width="2" marker-end="url(#a5)"/>
+  <text x="340" y="212" text-anchor="middle" font-size="11" fill="#555">Beech mein scheduler nodeName likhta hai — Diagram 4 dekho</text>
+  <text x="340" y="234" text-anchor="middle" font-size="11" fill="#555">Core · Cloud · Custom — 3 qisam ke controllers; ek binary mein darjanon controllers</text>
+</svg>
