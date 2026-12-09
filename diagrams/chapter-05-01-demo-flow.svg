@@ -1,0 +1,33 @@
+<svg viewBox="0 0 680 336" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs><marker id="b5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0b3d5c"/></marker></defs>
+  <text x="340" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">Demo — ek request ka safar (Pod → DNS → Service → Pod)</text>
+  <text x="40" y="46" font-size="11" font-weight="700" fill="#0b3d5c">PEHLA — naam se IP: DNS lookup</text>
+  <rect x="20" y="56" width="170" height="62" rx="6" fill="#fff" stroke="#0b3d5c" stroke-width="1"/>
+  <text x="105" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#0b3d5c">Client Pod</text>
+  <text x="105" y="100" text-anchor="middle" font-size="10" fill="#444">curl http://podinfo:80</text>
+  <line x1="194" y1="87" x2="246" y2="87" stroke="#0b3d5c" stroke-width="1.5" marker-end="url(#b5)"/>
+  <rect x="250" y="56" width="160" height="62" rx="6" fill="#0b3d5c" stroke="#0b3d5c" stroke-width="1"/>
+  <text x="330" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">CoreDNS :53</text>
+  <text x="330" y="100" text-anchor="middle" font-size="10" fill="#cfe3ee">naam → ClusterIP</text>
+  <line x1="414" y1="87" x2="466" y2="87" stroke="#0b3d5c" stroke-width="1.5" marker-end="url(#b5)"/>
+  <rect x="470" y="56" width="190" height="62" rx="6" fill="#e8f1f6" stroke="#0b3d5c" stroke-width="1"/>
+  <text x="565" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#0b3d5c">ClusterIP 10.96.x.x</text>
+  <text x="565" y="100" text-anchor="middle" font-size="10" fill="#444">Service podinfo · stable</text>
+  <text x="40" y="148" font-size="11" font-weight="700" fill="#0b3d5c">DOOSRA — ClusterIP se Pod: data path</text>
+  <rect x="20" y="158" width="150" height="62" rx="6" fill="#fff" stroke="#0b3d5c" stroke-width="1"/>
+  <text x="95" y="184" text-anchor="middle" font-size="11" font-weight="700" fill="#0b3d5c">Client Pod</text>
+  <text x="95" y="202" text-anchor="middle" font-size="10" fill="#444">10.96.x.x:80</text>
+  <line x1="174" y1="189" x2="211" y2="189" stroke="#0b3d5c" stroke-width="1.5" marker-end="url(#b5)"/>
+  <rect x="215" y="158" width="200" height="62" rx="6" fill="#2e7d32" stroke="#2e7d32" stroke-width="1"/>
+  <text x="315" y="184" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">kube-proxy</text>
+  <text x="315" y="202" text-anchor="middle" font-size="10" fill="#d6ecd6">KUBE-SERVICES · DNAT</text>
+  <line x1="419" y1="189" x2="456" y2="189" stroke="#0b3d5c" stroke-width="1.5" marker-end="url(#b5)"/>
+  <rect x="460" y="158" width="200" height="62" rx="6" fill="#f0f7f0" stroke="#2e7d32" stroke-width="1"/>
+  <text x="560" y="184" text-anchor="middle" font-size="11" font-weight="700" fill="#0b3d5c">Backend Pod</text>
+  <text x="560" y="202" text-anchor="middle" font-size="10" fill="#444">podinfo :9898 · 10.244.x.x</text>
+  <line x1="560" y1="238" x2="95" y2="238" stroke="#0b3d5c" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#b5)"/>
+  <text x="340" y="232" text-anchor="middle" font-size="10" fill="#444">jawab wahi rasta wapas aata hai</text>
+  <rect x="20" y="258" width="640" height="58" rx="8" fill="#fdf6ec" stroke="#b45309" stroke-width="1.5"/>
+  <text x="340" y="282" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Yaad rakho: DNS (CoreDNS) aur routing (kube-proxy) do alag kaam hain</text>
+  <text x="340" y="301" text-anchor="middle" font-size="11" fill="#444">ek band ho to doosra chalta hai — is liye naam fail ho to IP check karo</text>
+</svg>
