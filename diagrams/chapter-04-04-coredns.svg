@@ -1,0 +1,32 @@
+<svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs><marker id="b4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0b3d5c"/></marker></defs>
+  <text x="340" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">CoreDNS — naam se ClusterIP tak (Lesson 12)</text>
+  <rect x="20" y="30" width="190" height="56" rx="8" fill="#0b3d5c" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="115" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1 · Pod poochta hai</text>
+  <text x="115" y="70" text-anchor="middle" font-size="10" fill="#cfe3ee">curl http://podinfo:80</text>
+  <rect x="245" y="30" width="190" height="56" rx="8" fill="#e8f1f6" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="340" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">2 · /etc/resolv.conf</text>
+  <text x="340" y="70" text-anchor="middle" font-size="10" fill="#444">nameserver + search domains</text>
+  <rect x="470" y="30" width="190" height="56" rx="8" fill="#e8f1f6" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="565" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">3 · CoreDNS :53</text>
+  <text x="565" y="70" text-anchor="middle" font-size="10" fill="#444">systemd · control-plane par</text>
+  <line x1="210" y1="58" x2="241" y2="58" stroke="#0b3d5c" stroke-width="2" marker-end="url(#b4)"/>
+  <line x1="435" y1="58" x2="466" y2="58" stroke="#0b3d5c" stroke-width="2" marker-end="url(#b4)"/>
+  <rect x="470" y="120" width="190" height="56" rx="8" fill="#e8f1f6" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="565" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">4 · kubernetes plugin</text>
+  <text x="565" y="160" text-anchor="middle" font-size="10" fill="#444">Services + Endpoints watch</text>
+  <rect x="245" y="120" width="190" height="56" rx="8" fill="#e8f1f6" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="340" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">5 · jawab: ClusterIP</text>
+  <text x="340" y="160" text-anchor="middle" font-size="10" fill="#444">podinfo → 10.96.x.x</text>
+  <rect x="20" y="120" width="190" height="56" rx="8" fill="#2e7d32" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="115" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">6 · kube-proxy DNAT</text>
+  <text x="115" y="160" text-anchor="middle" font-size="10" fill="#d6ecd6">Pod tak pahuncha deta hai</text>
+  <line x1="565" y1="86" x2="565" y2="116" stroke="#0b3d5c" stroke-width="2" marker-end="url(#b4)"/>
+  <line x1="470" y1="148" x2="439" y2="148" stroke="#0b3d5c" stroke-width="2" marker-end="url(#b4)"/>
+  <line x1="245" y1="148" x2="214" y2="148" stroke="#0b3d5c" stroke-width="2" marker-end="url(#b4)"/>
+  <rect x="20" y="200" width="640" height="96" rx="8" fill="#f2f7fa" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="340" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">4 naam, ek hi jawab</text>
+  <text x="340" y="244" text-anchor="middle" font-size="11" fill="#444">podinfo · podinfo.default · podinfo.default.svc · podinfo.default.svc.cluster.local</text>
+  <text x="340" y="264" text-anchor="middle" font-size="11" fill="#444">Chhote forms is liye chalte hain ke resolv.conf mein search domains hain (kubelet ne likhe)</text>
+  <text x="340" y="284" text-anchor="middle" font-size="11" fill="#444">CoreDNS band ho to DNS fail — lekin IP se traffic ab bhi chalega</text>
+</svg>
