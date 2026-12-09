@@ -1,0 +1,39 @@
+<svg viewBox="0 0 680 370" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <text x="340" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">Break / fix — ek component band karo, symptom dekho, fix karo</text>
+  <text x="95" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="#0b3d5c">Band karo</text>
+  <text x="307" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="#0b3d5c">Symptom</text>
+  <text x="552" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="#0b3d5c">Kya chalta rehta hai</text>
+  <rect x="20" y="58" width="150" height="58" rx="6" fill="#fdf6ec" stroke="#b45309" stroke-width="1"/>
+  <text x="95" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">kube-scheduler</text>
+  <rect x="185" y="58" width="245" height="58" rx="6" fill="#fff" stroke="#0b3d5c" stroke-width="1"/>
+  <text x="307" y="82" text-anchor="middle" font-size="10" fill="#0b3d5c">Naya Pod Pending rehta hai</text>
+  <text x="307" y="99" text-anchor="middle" font-size="10" fill="#444">nodeName khaali rehta hai</text>
+  <rect x="445" y="58" width="215" height="58" rx="6" fill="#f0f7f0" stroke="#2e7d32" stroke-width="1"/>
+  <text x="552" y="82" text-anchor="middle" font-size="10" fill="#0b3d5c">Pehle se chalte Pods</text>
+  <text x="552" y="99" text-anchor="middle" font-size="10" fill="#444">chalte rehte hain</text>
+  <rect x="20" y="128" width="150" height="58" rx="6" fill="#fdf6ec" stroke="#b45309" stroke-width="1"/>
+  <text x="95" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">kubelet (worker)</text>
+  <rect x="185" y="128" width="245" height="58" rx="6" fill="#fff" stroke="#0b3d5c" stroke-width="1"/>
+  <text x="307" y="152" text-anchor="middle" font-size="10" fill="#0b3d5c">Node NotReady ho jata hai</text>
+  <text x="307" y="169" text-anchor="middle" font-size="10" fill="#444">kubelet heartbeat band</text>
+  <rect x="445" y="128" width="215" height="58" rx="6" fill="#f0f7f0" stroke="#2e7d32" stroke-width="1"/>
+  <text x="552" y="152" text-anchor="middle" font-size="10" fill="#0b3d5c">Doosre nodes ke Pods</text>
+  <text x="552" y="169" text-anchor="middle" font-size="10" fill="#444">chalte rehte hain</text>
+  <rect x="20" y="198" width="150" height="58" rx="6" fill="#fdf6ec" stroke="#b45309" stroke-width="1"/>
+  <text x="95" y="232" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">etcd</text>
+  <rect x="185" y="198" width="245" height="58" rx="6" fill="#fff" stroke="#0b3d5c" stroke-width="1"/>
+  <text x="307" y="222" text-anchor="middle" font-size="10" fill="#0b3d5c">apiserver store nahi kar sakta</text>
+  <text x="307" y="239" text-anchor="middle" font-size="10" fill="#444">kubectl error deta hai</text>
+  <rect x="445" y="198" width="215" height="58" rx="6" fill="#f0f7f0" stroke="#2e7d32" stroke-width="1"/>
+  <text x="552" y="222" text-anchor="middle" font-size="10" fill="#0b3d5c">Pehle se chalte Pods</text>
+  <text x="552" y="239" text-anchor="middle" font-size="10" fill="#444">chalte rehte hain</text>
+  <rect x="20" y="268" width="150" height="58" rx="6" fill="#fdf6ec" stroke="#b45309" stroke-width="1"/>
+  <text x="95" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">kube-apiserver</text>
+  <rect x="185" y="268" width="245" height="58" rx="6" fill="#fff" stroke="#0b3d5c" stroke-width="1"/>
+  <text x="307" y="292" text-anchor="middle" font-size="10" fill="#0b3d5c">kubectl kaam nahi karta</text>
+  <text x="307" y="309" text-anchor="middle" font-size="10" fill="#444">connection refused</text>
+  <rect x="445" y="268" width="215" height="58" rx="6" fill="#f0f7f0" stroke="#2e7d32" stroke-width="1"/>
+  <text x="552" y="292" text-anchor="middle" font-size="10" fill="#0b3d5c">Chalte Pods + kubelet</text>
+  <text x="552" y="309" text-anchor="middle" font-size="10" fill="#444">chalte rehte hain</text>
+  <text x="340" y="352" text-anchor="middle" font-size="11" fill="#444">Har test mein: pehle symptom predict karo → phir band karo → logs parho → phir fix karo</text>
+</svg>
