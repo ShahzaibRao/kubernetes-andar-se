@@ -1,0 +1,32 @@
+<svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs><marker id="b2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0b3d5c"/></marker></defs>
+  <text x="340" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">Flannel VXLAN overlay — cross-node Pod traffic (Lesson 10)</text>
+  <rect x="20" y="30" width="640" height="34" rx="8" fill="#f2f7fa" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="340" y="51" text-anchor="middle" font-size="11" fill="#0b3d5c">Subnet assignment: controller-manager ne Node ko Pod CIDR diya — worker-1: 10.244.0.0/24, worker-2: 10.244.1.0/24</text>
+  <rect x="20" y="80" width="250" height="150" rx="8" fill="#e8f1f6" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="145" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">worker-1</text>
+  <rect x="40" y="112" width="210" height="30" rx="6" fill="#fff" stroke="#0b3d5c" stroke-width="1"/>
+  <text x="145" y="131" text-anchor="middle" font-size="11" fill="#0b3d5c">Pod 10.244.0.2</text>
+  <rect x="40" y="150" width="210" height="30" rx="6" fill="#fff" stroke="#0b3d5c" stroke-width="1"/>
+  <text x="145" y="169" text-anchor="middle" font-size="11" fill="#0b3d5c">cni0 bridge</text>
+  <rect x="40" y="188" width="210" height="30" rx="6" fill="#fff" stroke="#0b3d5c" stroke-width="1"/>
+  <text x="145" y="207" text-anchor="middle" font-size="11" fill="#0b3d5c">flannel.1 (VXLAN)</text>
+  <line x1="145" y1="142" x2="145" y2="148" stroke="#0b3d5c" stroke-width="1.5" marker-end="url(#b2)"/>
+  <line x1="145" y1="180" x2="145" y2="186" stroke="#0b3d5c" stroke-width="1.5" marker-end="url(#b2)"/>
+  <rect x="410" y="80" width="250" height="150" rx="8" fill="#e8f1f6" stroke="#0b3d5c" stroke-width="1.5"/>
+  <text x="535" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#0b3d5c">worker-2</text>
+  <rect x="430" y="112" width="210" height="30" rx="6" fill="#fff" stroke="#0b3d5c" stroke-width="1"/>
+  <text x="535" y="131" text-anchor="middle" font-size="11" fill="#0b3d5c">Pod 10.244.1.2</text>
+  <rect x="430" y="150" width="210" height="30" rx="6" fill="#fff" stroke="#0b3d5c" stroke-width="1"/>
+  <text x="535" y="169" text-anchor="middle" font-size="11" fill="#0b3d5c">cni0 bridge</text>
+  <rect x="430" y="188" width="210" height="30" rx="6" fill="#fff" stroke="#0b3d5c" stroke-width="1"/>
+  <text x="535" y="207" text-anchor="middle" font-size="11" fill="#0b3d5c">flannel.1 (VXLAN)</text>
+  <line x1="535" y1="188" x2="535" y2="182" stroke="#0b3d5c" stroke-width="1.5" marker-end="url(#b2)"/>
+  <line x1="535" y1="150" x2="535" y2="144" stroke="#0b3d5c" stroke-width="1.5" marker-end="url(#b2)"/>
+  <line x1="270" y1="203" x2="406" y2="203" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#b2)"/>
+  <text x="340" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#2e7d32">VXLAN tunnel</text>
+  <text x="340" y="222" text-anchor="middle" font-size="10" fill="#444">encapsulate → node network → unwrap</text>
+  <rect x="20" y="248" width="640" height="56" rx="8" fill="#fdf6ec" stroke="#b45309" stroke-width="1.5"/>
+  <text x="340" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Manual routes se proof hua: routing hi missing thi — Flannel woh routing automate karta hai</text>
+  <text x="340" y="290" text-anchor="middle" font-size="11" fill="#92400e">VXLAN traffic plain hai (encrypt nahi) — production mein WireGuard backend ya NetworkPolicy chahiye</text>
+</svg>
